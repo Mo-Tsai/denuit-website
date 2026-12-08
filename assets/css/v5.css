@@ -225,9 +225,9 @@ body.menu-open{overflow:hidden}
 .wl-region{padding:.4em 0 2.2em}
 .wl-region h3{font-weight:400;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin:1.4em 0 .2em}
 .wl-cat h4{display:flex;justify-content:space-between;align-items:baseline;font-weight:400;font-style:italic;font-size:17px;margin:1.2em 0 .3em;padding-bottom:.35em;border-bottom:1px solid var(--line)}
-.wl-cat h4 .cols{display:flex;gap:0;font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-soft)}
-.wl-cat h4 .cols span:first-child{width:3.2em;text-align:right}
-.wl-cat h4 .cols span:last-child{width:4.6em;text-align:right}
+.wl-cat h4 .cols{display:flex;gap:0;font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft)}
+.wl-cat h4 .cols span:first-child{width:4.16em;text-align:right}
+.wl-cat h4 .cols span:last-child{width:8.97em;text-align:right;white-space:nowrap}
 .wl-sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-soft);margin:1.1em 0 .1em}
 .wl ul{list-style:none}
 .w{position:relative;display:flex;align-items:baseline;gap:0;padding:.5em 0;font-size:14px;line-height:1.45;border-bottom:1px solid rgba(238,232,220,.06)}
@@ -241,6 +241,11 @@ body.menu-open{overflow:hidden}
 :lang(zh) .wl-country summary{font-style:normal;letter-spacing:.12em}
 :lang(zh) .wl-cat h4{font-style:normal;letter-spacing:.12em}
 .wl [hidden]{display:none!important}
+/* v6.26：幣別只寫在欄位標題，所以標題要一直看得到 */
+.wl{--stick:calc(max(11px,env(safe-area-inset-top)) + 55px)}   /* 頁首高度：手機 66、桌機 82 */
+@media (min-width:900px){.wl{--stick:82px}}
+.wl-cat h4{position:sticky;top:var(--stick);z-index:5;margin-left:-4px;margin-right:-4px;padding:.45em 4px .35em;background:#303032}
+.wl .w{scroll-margin-top:calc(var(--stick) + 48px)}
 
 /* ── v6.5：售完＝復古酒單的劃線（Mo 指定紅線，品牌色的例外）──
    整行保留，一條略斜、輕微不規則的單線劃過酒名到價格（像紙本上用筆劃掉）；顏色是沉的酒紅，不用鮮紅。
