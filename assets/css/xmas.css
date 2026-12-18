@@ -1,0 +1,55 @@
+/* de nuit — 聖誕版（2026-12-18 至 12-31）。只在 xmas.js 判斷「現在是聖誕期間」時才被載入；1/1 之後不會載入，網站就是原樣。
+   風格：夜色加一道暖光（品牌規範：金只做光與細節）。不放雪花、紅綠。 */
+
+/* 1. 霓虹字標：暖光暈再亮一點點 */
+.xmas .neon{filter:drop-shadow(0 0 16px rgba(205,160,108,.26))}
+
+/* 2. 首頁：散在字標四周的幾點燈（像遠處一串小燈），慢慢呼吸 */
+.hero>.xm-lights,.xm-lights{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}   /* .hero>*:not(.veil) 會把子層設成 relative，所以要用同等優先的寫法 */
+.xm-lights i{position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#F4DDB4 0%,rgba(205,160,108,.75) 38%,rgba(205,160,108,0) 72%);
+  box-shadow:0 0 12px 3px rgba(205,160,108,.3);opacity:0;
+  animation:xmtwinkle var(--d,5s) ease-in-out var(--t,0s) infinite, xmfade 1.6s ease 2.4s forwards}
+.intro-skip:not(.intro-out) .xm-lights i{animation:xmtwinkle var(--d,5s) ease-in-out var(--t,0s) infinite, xmfade 1.2s ease .3s forwards}
+@keyframes xmtwinkle{0%,100%{transform:scale(.7);filter:brightness(.7)}50%{transform:scale(1.15);filter:brightness(1.25)}}
+@keyframes xmfade{to{opacity:.9}}
+
+/* 3. 首頁：標語下一行小字 */
+.hero .xm-note{margin-top:1.6em;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--or);opacity:0;
+  animation:xmfade2 1.2s ease 2.8s forwards}
+.intro-skip:not(.intro-out) .hero .xm-note{animation-delay:.5s}
+@keyframes xmfade2{to{opacity:1}}
+
+/* 4. 聖誕與跨年模組（沿用 .mod 的版型，只加一條金細線與菜單框） */
+.mod.xm .xm-ln{width:min(30vw,160px);height:1px;margin:0 auto 2.6em;background:var(--or);box-shadow:var(--light-line-shadow)}
+.mod.xm .xm-ring{color:var(--or);margin:0 auto 1.8em;line-height:0;filter:drop-shadow(0 0 6px rgba(205,160,108,.4)) drop-shadow(0 0 16px rgba(205,160,108,.18))}
+.xm-bell{transform-origin:50% 15%;animation:xmswing 3.6s ease-in-out infinite}
+@keyframes xmswing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.mod.xm .xm-dates{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin:-.2em auto 1.6em}
+.xm-menu{max-width:var(--col);margin:1.4em auto 0;border:1px solid var(--or-line);text-align:center}
+.xm-menu:first-of-type{margin-top:2.6em}
+.xm-menu summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;justify-content:center;gap:.8em;font-size:13px;letter-spacing:.24em}
+.xm-menu summary::-webkit-details-marker{display:none}
+.xm-menu summary::after{content:"＋";color:var(--or);letter-spacing:0}
+.xm-menu[open] summary::after{content:"－"}
+.xm-menu .courses{padding:1em 1.2em 0;border-top:1px solid var(--line)}
+.xm-menu .pair{margin-left:1.2em;margin-right:1.2em}
+.xm-menu .xm-extra{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--or);margin-top:.2em}
+.xm-menu .xm-fine{font-size:12px;opacity:.7;margin:1.6em 1em 2em}
+
+/* 4b. 雪（每一頁，柔雪，畫在 canvas 上）：不擋點擊，不蓋過頁首與目錄 */
+.xm-snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
+
+/* 4c. 全金松枝花圈＋會擺的鈴鐺 */
+.xm-wreath{display:inline-block;position:relative;width:150px;height:150px}
+.xm-wreath img{display:block;width:100%;height:100%}
+.xm-wreath img.xm-bell{position:absolute;width:18.2%;height:20.5%;left:40.9%;top:67%}
+
+/* 5. 訂位頁提醒、消息頁：用原本的 .mod，不另加樣式 */
+
+@media (prefers-reduced-motion:reduce){
+  .xm-snow{display:none}
+  .xm-bell{animation:none}
+  .xm-lights i{animation:none;opacity:.8}
+  .hero .xm-note{animation:none;opacity:1}
+}
