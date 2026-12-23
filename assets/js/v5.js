@@ -113,3 +113,34 @@
   const h = () => { const t = tabs.find(b => '#' + b.dataset.menuTab === location.hash); if (t) { show(t.dataset.menuTab); box.scrollIntoView(); } };
   show(tabs[0].dataset.menuTab); h(); addEventListener('hashchange', h);
 })();
+
+/* Mo 2026-12-23：料理頁手機橫滑「聚光」；900 以上三欄，不套用 */
+(() => {
+  const r = document.querySelector('.dishes'); if (!r) return;
+  const f = [...r.querySelectorAll('figure')], im = f.map(e => e.querySelector('img')), u = document.querySelector('.dish-line u');
+  if (f.length < 2) return;
+  const small = matchMedia('(max-width:899px)'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let t = 0;
+  const step = () => f[1].offsetLeft - f[0].offsetLeft;
+  const draw = () => {
+    t = 0;
+    if (!small.matches) { r.classList.remove('lit'); im.forEach(i => { i.style.opacity = i.style.transform = ''; }); return; }
+    r.classList.add('lit');
+    const p = r.scrollLeft / step(), n = Math.max(0, Math.min(f.length - 1, Math.round(p)));
+    if (u) u.style.transform = `translateX(${Math.max(0, Math.min(f.length - 1, p)) * 100}%)`;
+    f.forEach((e, i) => {
+      const k = Math.min(1, Math.abs(i - p));
+      im[i].style.opacity = 1 - .68 * k; if (!still) im[i].style.transform = `scale(${1 - .1 * k})`;
+      e.classList.toggle('on', i === n);
+    });
+  };
+  const go = n => r.scrollTo({ left: Math.max(0, Math.min(f.length - 1, n)) * step(), behavior: still ? 'auto' : 'smooth' });
+  r.addEventListener('scroll', () => { t = t || requestAnimationFrame(draw); }, { passive: true });
+  addEventListener('resize', draw);
+  f.forEach((e, i) => e.addEventListener('click', () => { if (small.matches && !e.classList.contains('on')) go(i); }));
+  r.addEventListener('keydown', e => {
+    if (!small.matches || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault(); go(f.findIndex(x => x.classList.contains('on')) + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  draw();
+})();

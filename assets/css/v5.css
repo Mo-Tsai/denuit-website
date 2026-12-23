@@ -333,3 +333,20 @@ body.menu-open{overflow:hidden}
   .label,.sub{font-size:13px}
   .top .brand img{height:30px}
 }
+
+/* ── Mo 2026-12-23：料理頁手機橫滑「聚光」——中間亮、兩旁縮小退暗，菜名只顯示眼前這道，捲軸換成一道光；電腦版三欄不變 ── */
+.dishes .n,.dish-line{display:none}
+@media (max-width:899px){
+  .dishes{gap:0;padding-left:14%;padding-right:14%;scroll-padding:0;scrollbar-width:none}
+  .dishes::-webkit-scrollbar{display:none}
+  .dishes figure{flex:0 0 100%;max-width:none;scroll-snap-align:center;scroll-snap-stop:always}
+  .dishes img{will-change:transform,opacity}
+  .dishes figcaption{margin:0 -10%;padding-top:26px;font-size:20px;letter-spacing:.06em}
+  .dishes .en{font-size:14px;opacity:.85}
+  .dishes .n{display:block;font-style:italic;font-size:15px;letter-spacing:.04em;color:var(--or)}
+  .dishes.lit figcaption{opacity:0;transition:opacity .4s ease}
+  .dishes.lit figure.on figcaption{opacity:1;transition:opacity .9s ease .1s}
+  .dish-line{display:block;width:132px;height:1px;margin:22px auto 0;background:var(--line)}
+  .dish-line u{display:block;height:1px;background:var(--or);box-shadow:0 0 8px 1px var(--or-glow);will-change:transform}
+}
+@media (max-width:899px) and (prefers-reduced-motion:reduce){.dishes.lit figcaption,.dishes.lit figure.on figcaption{transition:none}}
