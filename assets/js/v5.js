@@ -100,3 +100,16 @@
   addEventListener('resize', onScroll);
   onScroll();
 })();
+
+/* Mo 2026-12-23：料理頁晚餐／午餐切換；網址帶 #menu-lunch 直接開午餐 */
+(() => {
+  const box = document.querySelector('.menu-tabs'); if (!box) return;
+  const tabs = [...box.querySelectorAll('[data-menu-tab]')];
+  const show = id => tabs.forEach(b => {
+    const on = b.dataset.menuTab === id; b.setAttribute('aria-pressed', on);
+    const c = document.getElementById(b.dataset.menuTab); c.classList.toggle('off', !on); if (on) c.classList.add('in');
+  });
+  box.hidden = false; tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.menuTab)));
+  const h = () => { const t = tabs.find(b => '#' + b.dataset.menuTab === location.hash); if (t) { show(t.dataset.menuTab); box.scrollIntoView(); } };
+  show(tabs[0].dataset.menuTab); h(); addEventListener('hashchange', h);
+})();

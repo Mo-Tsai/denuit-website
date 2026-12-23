@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/denuit_tokens.css?v=6.33">
-<link rel="stylesheet" href="../assets/css/v5.css?v=6.33">
+<link rel="stylesheet" href="../assets/css/denuit_tokens.css?v=6.35">
+<link rel="stylesheet" href="../assets/css/v5.css?v=6.35">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-<script>(function(){try{var m=(location.search.match(/[?&]xmas=(on|off)/)||[])[1];try{if(m)sessionStorage.setItem("dn-xmas",m);else m=sessionStorage.getItem("dn-xmas")}catch(e){}var d;try{d=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei"}).format(new Date())}catch(e){d=new Date(Date.now()+288e5).toISOString().slice(0,10)}if(m==="off"||(m!=="on"&&(d<"2026-12-18"||d>"2027-01-02")))return;document.documentElement.classList.add("xmas");var l=document.createElement("link");l.rel="stylesheet";l.href="../assets/css/xmas.css?v=6.33";document.head.appendChild(l);var j=document.createElement("script");j.src="../assets/js/xmas.js?v=6.33";document.head.appendChild(j)}catch(e){}})();</script>
+<script>(function(){try{var m=(location.search.match(/[?&]xmas=(on|off)/)||[])[1];try{if(m)sessionStorage.setItem("dn-xmas",m);else m=sessionStorage.getItem("dn-xmas")}catch(e){}var d;try{d=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei"}).format(new Date())}catch(e){d=new Date(Date.now()+288e5).toISOString().slice(0,10)}if(m==="off"||(m!=="on"&&(d<"2026-12-18"||d>"2027-01-02")))return;document.documentElement.classList.add("xmas");var l=document.createElement("link");l.rel="stylesheet";l.href="../assets/css/xmas.css?v=6.35";document.head.appendChild(l);var j=document.createElement("script");j.src="../assets/js/xmas.js?v=6.35";document.head.appendChild(j)}catch(e){}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQBP113P06"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NQBP113P06',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 </head>
@@ -67,21 +67,24 @@
   <div class="ln" aria-hidden="true"></div>
 </section>
 <section class="mod reveal tight">
-  <p class="btns"><a class="btn" href="https://inline.app/booking/-LpWGduDq2ETMoyArFNj:inline-live-1/-LpWGePJPoMtVhB6IDIJ" target="_blank" rel="noopener">Open on inline</a></p>
+  <p class="btns"><a class="btn" href="https://inline.app/booking/-LpWGduDq2ETMoyArFNj:inline-live-1/-LpWGePJPoMtVhB6IDIJ" target="_blank" rel="noopener">Book a table</a></p>
 </section>
 <section class="mod reveal ">
   <p class="label">Hours</p>
   <p>Lunch · Friday &amp; Saturday · <span class="nw">11:30 – 15:00</span> <span class="nw">(last seating 12:15)</span> · <span class="nw">TWD 3,800 per person</span><br>Dinner · Tuesday — Saturday · <span class="nw">18:00 – 22:30</span> <span class="nw">(last seating 19:30)</span> · <span class="nw">TWD 4,800 per person</span><br>Closed Sunday &amp; Monday<br>All prices are subject to a 10% service charge.</p>
 </section>
-<section class="mod reveal ">
-  <p class="label">Before you book</p>
-  <p>Reservations are accepted exclusively through inline — no DM or third-party bookings. Up to six guests per booking; for larger parties, write to <a href="mailto:info@denuit.com.tw">info@denuit.com.tw</a> two months ahead.</p>
-  <p>Tables for one are not offered online. Please write to us, or call <a href="tel:+886227001958"><span class="nw">+886 2 2700 1958</span></a>, Tuesday to Saturday, 15:00–17:30.</p>
-  <p>A credit card is required to hold your table (American Express is not supported); nothing is charged at this stage. We send a confirmation message 7 days before your visit — please reply to keep your table. Tables are held for 10 minutes.</p>
-  <p>To cancel, please do so at least 3 days before your visit, not counting the day itself. For later cancellations, reductions in party size or no-shows, a fee applies: lunch TWD 3,800, dinner TWD 4,800 per person.</p>
-  <p>To keep the menu whole, we are unable to offer customised menus, including vegan, vegetarian, pescatarian, dairy-free, gluten-free, no-seafood or no-meat.</p>
-  <p>Guests aged 12 and above. Full dining notes are in the booking system below.</p>
+<section class="mod reveal tight resv-pre">
+  <p>We are unable to offer vegetarian or other customised menus. For a table for one, please write or call.<br><a href="#notes">Before you book</a></p>
 </section>
+<section class="resv reveal" id="inline">
+  <iframe src="https://inline.app/booking/-LpWGduDq2ETMoyArFNj:inline-live-1/-LpWGePJPoMtVhB6IDIJ" title="de nuit online reservation" loading="lazy"></iframe>
+</section>
+<section class="mod reveal " id="notes">
+  <p class="label">Before you book</p>
+  <p>Tables for one are not offered online. Please write to us, or call <a href="tel:+886227001958"><span class="nw">+886 2 2700 1958</span></a>, Tuesday to Saturday, 15:00–17:30.</p>
+  <p>To keep the menu whole, we are unable to offer customised menus, including vegan, vegetarian, pescatarian, dairy-free, gluten-free, no-seafood or no-meat.</p>
+  <p>Guests aged 12 and above. Full dining notes are in the booking system above.</p>
+  <details class="notes-more"><summary>Card, cancellation and larger parties</summary><p>A credit card is required to hold your table (American Express is not supported); nothing is charged at this stage. We send a confirmation message 7 days before your visit — please reply to keep your table. Tables are held for 10 minutes.</p><p>To cancel, please do so at least 3 days before your visit, not counting the day itself. For later cancellations, reductions in party size or no-shows, a fee applies: lunch TWD 3,800, dinner TWD 4,800 per person.</p><p>Reservations are accepted exclusively through inline — no DM or third-party bookings. Up to six guests per booking; for larger parties, write to <a href="mailto:info@denuit.com.tw">info@denuit.com.tw</a> two months ahead.</p></details></section>
 <section class="mod reveal photo-cap">
   <figure class="native wide"><img src="../assets/img/space-2026-hall.jpg"  srcset="../assets/img/w/space-2026-hall-640.webp 640w, ../assets/img/w/space-2026-hall-1080.webp 1080w, ../assets/img/w/space-2026-hall-1395.webp 1395w" sizes="(min-width:900px) 48rem, calc(100vw - 48px)" alt="The dining room at de nuit" width="1395" height="1172" loading="lazy"></figure>
   <p>Deep grey and blue tones, brass accents and velvet chairs lend the room a quiet warmth.</p>
@@ -89,9 +92,6 @@
 <section class="mod reveal photo-cap">
   <figure class="native wide"><img src="../assets/img/space-2026-private.jpg"  srcset="../assets/img/w/space-2026-private-640.webp 640w, ../assets/img/w/space-2026-private-1080.webp 1080w, ../assets/img/w/space-2026-private-2000.webp 2000w" sizes="(min-width:900px) 48rem, calc(100vw - 48px)" alt="The private dining room for six" width="2000" height="1333" loading="lazy"></figure>
   <p>A private dining room seats six.</p>
-</section>
-<section class="resv reveal" id="inline">
-  <iframe src="https://inline.app/booking/-LpWGduDq2ETMoyArFNj:inline-live-1/-LpWGePJPoMtVhB6IDIJ" title="de nuit online reservation" loading="lazy"></iframe>
 </section>
 </main>
 <footer class="site-foot">
@@ -102,8 +102,8 @@
   <p class="social"><a href="https://www.instagram.com/denuit_taipei/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/denuitTaipei/" target="_blank" rel="noopener">Facebook</a></p>
   <p class="lang"><a href="../zh/reservation.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a><span aria-hidden="true"> · </span><a href="../en/reservation.html" hreflang="en" lang="en" aria-current="true">English</a></p>
   <p class="word">It begins with the night.</p>
-  <p class="fine">© 2026 <span class="dn">de nuit</span> · <span class="dn">v6.34</span></p>
+  <p class="fine">© 2026 <span class="dn">de nuit</span> · <span class="dn">v6.35</span></p>
 </footer>
-<script src="../assets/js/v5.js?v=6.33"></script>
+<script src="../assets/js/v5.js?v=6.35"></script>
 </body>
 </html>

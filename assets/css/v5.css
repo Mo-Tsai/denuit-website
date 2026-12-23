@@ -297,3 +297,39 @@ body.menu-open{overflow:hidden}
 @media (min-width:900px){
   .mod figure.wide{width:min(calc(100vw - 80px),48rem);position:relative;left:50%;transform:translateX(-50%)}
 }
+
+/* ── Mo 2026-12-23：料理頁照片橫滑與菜單切換、訂位頁須知收合、消息頁歷年清單、電腦版放大 ── */
+.dishes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:calc(var(--gap)*.5) 24px 12px;scroll-padding:0 24px;scrollbar-width:thin;scrollbar-color:var(--or-line) transparent}
+.dishes:focus-visible{outline:1px solid var(--or);outline-offset:-2px}
+.dishes figure{flex:0 0 74vw;max-width:340px;scroll-snap-align:start;text-align:center}
+.dishes img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.dishes figcaption{padding:1.1em 4px 0;font-size:16px;line-height:1.6}
+.dishes .en{display:block;font-size:13px;font-style:italic;opacity:.82}
+.menu-tabs{display:flex;justify-content:center;gap:12px;padding:calc(var(--gap)*.6) 24px 0}
+.menu-tabs[hidden]{display:none}
+.menu-tabs button{min-width:120px;min-height:46px;background:none;border:1px solid transparent;border-bottom-color:var(--line);color:var(--text-bright);font:400 14px/1 var(--font-latin);letter-spacing:.2em;cursor:pointer}
+.menu-tabs button[aria-pressed=true]{border-color:var(--or-line);color:var(--or-dore)}
+.menu-tabs button:focus-visible{outline:1px solid var(--or);outline-offset:3px}
+.menu-tabs:not([hidden])~.menu-card{padding-top:44px}
+.menu-card.off{display:none}
+.resv-pre{padding-top:8vh!important}
+.resv-pre+.resv{padding-top:5vh}
+.notes-more{max-width:var(--col);margin:1.8em auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.notes-more summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;justify-content:center;gap:.7em;font-size:14px;letter-spacing:.1em}
+.notes-more summary::-webkit-details-marker{display:none}
+.notes-more summary::after{content:"＋";color:var(--or)}
+.notes-more[open] summary::after{content:"－"}
+.notes-more[open]{padding-bottom:1.6em}
+.past ul{list-style:none;max-width:var(--col);margin:0 auto;border-top:1px solid var(--line)}
+.past li{border-bottom:1px solid var(--line)}
+.past a{display:block;padding:14px 4px;font-size:15px;line-height:1.6}
+.past a span{display:block;font-size:12px;letter-spacing:.08em;color:var(--or)}
+@media (min-width:900px){
+  :root{--img:38rem}
+  .dishes{flex-wrap:wrap;justify-content:center;gap:44px 28px;overflow:visible;max-width:1080px;margin:0 auto}
+  .dishes figure{flex:0 0 320px}
+  .menu-btn,.btn-s,.lang-s{font-size:13px}
+  .btn{font-size:13px}
+  .label,.sub{font-size:13px}
+  .top .brand img{height:30px}
+}
