@@ -1,5 +1,5 @@
-/* de nuit — 聖誕版內容（2026-12-18 至 12-31）。
-   只有在 head 裡那一小段判斷「台北日期在聖誕期間」時才會載入；到 2027-01-01 就不會載入，網站是原樣。
+/* de nuit — 聖誕版內容（2026-12-18 至 2027-01-02）。
+   只有在 head 裡那一小段判斷「台北日期在聖誕期間」時才會載入；到 2027-01-03 就不會載入，網站是原樣。
    所有聖誕文字都在這支，原本的頁面 HTML 完全沒動。換專案菜單：改下面 XM.menu。 */
 const __xmasRun = () => {
   const root = document.documentElement;
@@ -12,14 +12,19 @@ const __xmasRun = () => {
     heroNote: { zh: '聖誕與跨年', en: 'Noël · Réveillon' },
     home: {
       label: { zh: '聖誕與跨年', en: 'Noël & Réveillon' },
-      dates: { zh: '12.24 — 12.31', en: '24 — 31 December' },
+      dates: { zh: '12.22 — 1.2', en: '22 December — 2 January' },
       body: { zh: ['聖誕與跨年的夜晚，de nuit 為您留一張餐桌。'], en: ['For Christmas and the new year, a table is waiting at de nuit.'] },
       btn: { zh: '線上訂位', en: 'Reservations' }
     },
     reservation: {
       label: { zh: '聖誕與跨年', en: 'Noël & Réveillon' },
-      body: { zh: ['12 月 24 日至 31 日的營業日與時間，以下方 inline 訂位系統顯示為準。'],
-              en: ['Opening days and hours from 24 to 31 December are as shown in the booking system below.'] }
+      body: { zh: ['12 月 22 日至 1 月 2 日供應節日菜單，價格與平日不同。', '節日晚餐・每位 TWD 6,800<br>節日午餐・每位 TWD 4,800', '午餐僅 12 月 25 日、26 日與 1 月 2 日供應；1 月 1 日午餐不開放。營業日以下方訂位系統顯示為準。'],
+              en: ['From 22 December to 2 January we serve the festive menus, priced differently from the regular menus.', 'Festive Dinner · TWD 6,800 per person<br>Festive Lunch · TWD 4,800 per person', 'Lunch is served on 25 and 26 December and 2 January only; there is no lunch on 1 January. Opening days are as shown in the booking system below.'] },
+      btn: { zh: '看節日菜單', en: 'View the festive menus' }
+    },
+    cuisine: {
+      label: { zh: '聖誕與跨年', en: 'Noël & Réveillon' },
+      body: { zh: ['12 月 22 日至 1 月 2 日供應節日菜單。'], en: ['From 22 December to 2 January we serve the festive menus.'] }
     },
     news: {
       sub: { zh: '2026 年 12 月', en: 'December 2026' },
@@ -28,7 +33,7 @@ const __xmasRun = () => {
       btn: { zh: '線上訂位', en: 'Reservations' }
     },
     /* 節日菜單（Mo 2026-12-16 給的 PDF：08_菜單\20261215_聖誕菜單）。照紙本順序與字面；紙本 Horseradise 是筆誤，網站寫 Horseradish。
-       紙本沒有套餐價與供應日期，所以不寫；給了再加 price:{zh,en}、when:{zh,en}。「or」＝二擇一那道，add＝加價。 */
+       套餐價與供應日期照 inline 訂位頁（2026-12-23 讀取，Mo 定照 inline）。「or」＝二擇一那道，add＝加價。 */
     menus: (() => {
       const D = {
         shrimp: ['宜蘭甜蝦／魚子醬／菊芋', 'Shrimps / Caviar / Jerusalem artichoke'],
@@ -49,11 +54,13 @@ const __xmasRun = () => {
       const wagyu = c('wagyu', { or: true, add: 800 });
       const brioche = c('brioche', { note: { zh: '加點魚子醬 +TWD 380', en: 'Extra caviar +TWD 380' } });
       return [
-        { title: { zh: '節日晚餐', en: 'Festive Dinner' },
+        { title: { zh: '節日晚餐', en: 'Festive Dinner' }, price: '6,800',
+          when: { zh: '12 月 22 日至 1 月 2 日', en: '22 December — 2 January' },
           courses: [c('shrimp'), c('tuna'), c('oyster'), c('foie'), c('truffle'), c('morel'), c('lobster'), c('lamb'), c('duck'), wagyu, c('berry'), brioche, c('mign')],
           pairing: [['wine', { zh: ['6 杯滿杯・TWD 3,000', '6 杯半杯・TWD 2,400'], en: ['6 full glasses · TWD 3,000', '6 half glasses · TWD 2,400'] }],
                     ['na', { zh: ['6 杯・TWD 1,800'], en: ['6 glasses · TWD 1,800'] }]] },
-        { title: { zh: '節日午餐', en: 'Festive Lunch' },
+        { title: { zh: '節日午餐', en: 'Festive Lunch' }, price: '4,800',
+          when: { zh: '12 月 25 日、26 日・1 月 2 日', en: '25, 26 December · 2 January' },
           courses: [c('shrimp'), c('tuna'), c('oyster'), c('truffle'), c('lobster'), c('lamb'), c('duck'), wagyu, c('berry'), brioche, c('mign')],
           pairing: [['wine', { zh: ['3 杯・TWD 1,800'], en: ['3 glasses · TWD 1,800'] }],
                     ['na', { zh: ['3 杯・TWD 1,200'], en: ['3 glasses · TWD 1,200'] }]] }
@@ -75,7 +82,7 @@ const __xmasRun = () => {
     const li = m.courses.map(c => (c.or ? `<li class="or" aria-hidden="true">${zh ? '或' : 'or'}</li>` : '') +
       `<li>${L(c)}${c.add ? ` <span class="add">+TWD ${c.add}</span>` : ''}${zh ? `<span class="en" lang="en">${c.en}</span>` : ''}${c.note ? `<span class="xm-extra">${L(c.note)}</span>` : ''}</li>`).join('');
     const pair = m.pairing.map(([k, rows]) => `<p><span class="k">${L(XM.pairName[k])}</span><br>${L(rows).join('<br>')}</p>`).join('');
-    return `<details class="xm-menu menu-card"><summary>${L(m.title)}</summary><ol class="courses">${li}</ol>
+    return `<details class="xm-menu menu-card"><summary>${L(m.title)}</summary><p class="xm-when">${L(m.when)}<br>${zh ? `每位・TWD ${m.price}` : `Per person · TWD ${m.price}`}</p><ol class="courses">${li}</ol>
       <div class="pair"><p class="label">Pairing</p>${pair}</div><p class="xm-fine">${L(XM.service)}</p></details>`;
   }).join('');
 
@@ -168,8 +175,15 @@ const __xmasRun = () => {
   if (/reservation(\.html)?\/?$/.test(path)) {
     const R = XM.reservation;
     const hours = [...document.querySelectorAll('main > .mod')].find(m => /^(營業時間|Hours)$/i.test((qs('.label', m) || {}).textContent || ''));
-    const sec = html(`<section class="mod xm"><p class="label">${L(R.label)}</p>${L(R.body).map(b => `<p>${b}</p>`).join('')}</section>`);
+    const sec = html(`<section class="mod xm"><p class="label">${L(R.label)}</p>${L(R.body).map(b => `<p>${b}</p>`).join('')}<p class="btns"><a class="btn" href="cuisine.html">${L(R.btn)}</a></p></section>`);
     if (hours) { hours.insertAdjacentElement('afterend', sec); reveal(sec); }
+  }
+
+  /* ───── 料理頁：節日菜單放在平日菜單之前 ───── */
+  if (/cuisine(\.html)?\/?$/.test(path)) {
+    const C = XM.cuisine, head = qs('.page-head');
+    const sec = html(`<section class="mod xm"><p class="label">${L(C.label)}</p>${L(C.body).map(b => `<p>${b}</p>`).join('')}${menuBlock()}</section>`);
+    if (head) { head.insertAdjacentElement('afterend', sec); reveal(sec); }
   }
 
   /* ───── 消息頁：最新一則放在頁首之後 ───── */

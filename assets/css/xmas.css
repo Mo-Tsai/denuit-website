@@ -1,4 +1,4 @@
-/* de nuit — 聖誕版（2026-12-18 至 12-31）。只在 xmas.js 判斷「現在是聖誕期間」時才被載入；1/1 之後不會載入，網站就是原樣。
+/* de nuit — 聖誕版（2026-12-18 至 2027-01-02）。只在 xmas.js 判斷「現在是聖誕期間」時才被載入；1/1 之後不會載入，網站就是原樣。
    風格：夜色加一道暖光（品牌規範：金只做光與細節）。不放雪花、紅綠。 */
 
 /* 1. 霓虹字標：暖光暈再亮一點點 */
@@ -32,7 +32,8 @@
 .xm-menu summary::-webkit-details-marker{display:none}
 .xm-menu summary::after{content:"＋";color:var(--or);letter-spacing:0}
 .xm-menu[open] summary::after{content:"－"}
-.xm-menu .courses{padding:1em 1.2em 0;border-top:1px solid var(--line)}
+.xm-menu .xm-when{padding:1.6em 1.2em .4em;border-top:1px solid var(--line);font-size:13px;letter-spacing:.08em}
+.xm-menu .courses{padding:1em 1.2em 0}
 .xm-menu .pair{margin-left:1.2em;margin-right:1.2em}
 .xm-menu .xm-extra{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--or);margin-top:.2em}
 .xm-menu .xm-fine{font-size:12px;opacity:.7;margin:1.6em 1em 2em}
