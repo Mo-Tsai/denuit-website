@@ -19,6 +19,7 @@ body{color:var(--text-bright);font-family:var(--font-latin);font-weight:400;font
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero h1.sr:focus{outline:none}   /* v6.38：進站後焦點放在隱藏標題上，瀏覽器的外框會變成霓虹上方一個小圓點 */
 .nw{white-space:nowrap}
 .dn{text-transform:none;letter-spacing:.08em}   /* 「de nuit」永遠小寫（規範規則 1），全大寫標籤裡也一樣 */
 p,h1,h2{text-wrap:balance}
